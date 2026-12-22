@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($about = $sections['about_page'])
 <section class="bg-kjpa-cream pt-6 pb-20">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <h2 class="font-serif text-3xl font-bold tracking-tight text-kjpa-ink sm:text-[36px]">
             {{ $about['story_heading'] }}
         </h2>

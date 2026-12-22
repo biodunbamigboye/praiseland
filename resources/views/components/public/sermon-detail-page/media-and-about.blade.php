@@ -12,7 +12,7 @@
     ];
 @endphp
 <section class="bg-kjpa-cream pt-2 pb-20">
-    <div class="mx-auto max-w-6xl space-y-6 px-6">
+    <div class="container space-y-6">
         @if ($message['has_video'])
             <div class="relative flex min-h-[380px] items-center overflow-hidden rounded-lg bg-kjpa-espresso text-white shadow-sm md:min-h-[420px]">
                 <div class="absolute inset-0">

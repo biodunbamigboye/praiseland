@@ -5,7 +5,7 @@
     $church = $sections['church'];
 @endphp
 <section class="bg-kjpa-cream pt-4 pb-20" data-watch-live-container>
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <div class="grid items-start gap-6 md:grid-cols-12">
             <div class="md:col-span-8">
                 <div class="relative flex min-h-[380px] items-center overflow-hidden rounded-lg bg-kjpa-espresso text-white shadow-sm">

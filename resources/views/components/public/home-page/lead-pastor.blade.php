@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($pastor = $sections['lead_pastor'])
 <section class="bg-kjpa-cream py-20 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-12">
+    <div class="container grid items-center gap-12 md:grid-cols-12">
         <div class="md:col-span-5">
             <div class="overflow-hidden rounded-[2px] bg-white shadow-sm">
                 <img

@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($events = $sections['events'])
 <section class="bg-white py-20 md:py-24">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <h2 class="font-serif text-3xl font-bold tracking-tight text-kjpa-ink sm:text-[36px]">
             {{ $events['heading'] }}
         </h2>

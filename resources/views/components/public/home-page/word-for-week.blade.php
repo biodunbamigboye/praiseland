@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($word = $sections['word_for_week'])
 <section class="bg-kjpa-espresso py-20 text-white md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-12">
+    <div class="container grid items-center gap-12 md:grid-cols-12">
         <div class="md:col-span-6">
             <div class="overflow-hidden rounded-[2px] bg-black/40 shadow-lg">
                 <img

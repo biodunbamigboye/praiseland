@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($reflections = $sections['reflections'])
 <section class="bg-kjpa-cream py-20 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-12">
+    <div class="container grid items-center gap-12 md:grid-cols-12">
         <div class="md:col-span-5">
             <h2 class="font-serif text-3xl font-bold leading-[1.15] tracking-tight text-kjpa-ink sm:text-[38px]">
                 {{ $reflections['heading'] }}

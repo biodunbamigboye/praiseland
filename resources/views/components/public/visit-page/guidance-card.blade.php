@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($visit = $sections['visit_page'])
 <section class="bg-kjpa-cream pt-4 pb-16 md:pb-20">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <div class="space-y-6 rounded-lg border border-kjpa-border bg-white p-7 md:p-8">
             @foreach ($visit['guidance'] as $item)
                 <div>

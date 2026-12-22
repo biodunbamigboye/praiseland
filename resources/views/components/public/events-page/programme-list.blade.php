@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($eventsPage = $sections['events_page'])
 <section class="bg-kjpa-cream pt-4 pb-20" data-events-container>
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
             {{ $eventsPage['filter_eyebrow'] }}
         </p>

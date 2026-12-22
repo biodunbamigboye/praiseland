@@ -11,7 +11,7 @@
         <div class="absolute inset-0 bg-gradient-to-t from-[#161012]/80 via-transparent to-[#161012]/35"></div>
     </div>
 
-    <div class="relative mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <div class="container relative py-16 md:py-20">
         <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
             {{ $event['eyebrow'] }}
         </p>

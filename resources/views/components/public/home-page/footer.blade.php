@@ -6,7 +6,7 @@
 <footer class="bg-kjpa-burgundy-deep text-white">
     @if (request()->routeIs('public.home'))
         <div class="border-b border-white/15">
-            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-12">
+            <div class="container flex flex-wrap items-center justify-between gap-6 py-12">
                 <h2 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-[36px]">
                     {{ $footer['cta_heading'] }}
                 </h2>
@@ -20,7 +20,7 @@
         </div>
     @endif
 
-    <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-12">
+    <div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-4">
             <a href="/" class="inline-block font-serif text-3xl font-bold tracking-tight text-white">
                 {{ $church['short_name'] }}
@@ -82,7 +82,7 @@
     </div>
 
     <div class="bg-kjpa-burgundy-bar">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4 text-[11px] text-white/60">
+        <div class="container flex flex-wrap items-center justify-between gap-4 py-4 text-[11px] text-white/60">
             <p>{{ $church['short_name'] }} &middot; {{ $church['full_name'] }}</p>
             <p>{{ $church['prototype_note'] }}</p>
         </div>

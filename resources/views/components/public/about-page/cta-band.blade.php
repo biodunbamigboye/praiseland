@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($cta = $sections['about_page']['cta_band'])
 <section class="border-b border-white/15 bg-kjpa-burgundy-deep py-14 text-white">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <h2 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-[40px]">
             {{ $cta['heading'] }}
         </h2>

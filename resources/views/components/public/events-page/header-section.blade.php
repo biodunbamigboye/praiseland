@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($eventsPage = $sections['events_page'])
 <section class="bg-kjpa-cream pt-14 pb-10 md:pt-16 md:pb-12">
-    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
+    <div class="container flex flex-col justify-between gap-8 md:flex-row md:items-center">
         <div>
             <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
                 {{ $eventsPage['eyebrow'] }}

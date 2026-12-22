@@ -5,6 +5,7 @@ export default {
   darkMode: ['class'],
   content: [
     './resources/views/**/*.blade.php',
+    './resources/data/**/*.php',
     './resources/js/**/*.{vue,js,ts,jsx,tsx}',
   ],
   theme: {
@@ -63,6 +64,14 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      container: {
+        center: true,
+        padding: {
+          DEFAULT: '1rem',
+          sm: '2rem',
+          xl: '4rem',
+        },
       },
     },
   },

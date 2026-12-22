@@ -6,7 +6,7 @@
     $currentPath = $currentPath === '//' ? '/' : $currentPath;
 @endphp
 <header class="sticky top-0 z-40 border-b border-kjpa-border/80 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 h-20">
+    <div class="container flex items-center justify-between h-20">
         <a href="/" class="flex flex-col leading-none group">
             <span class="font-serif text-lg text-[#651D2A] font-bold tracking-tight">
                 {{ $church['short_name'] }}
@@ -47,7 +47,7 @@
     </div>
 
     <div id="mobile-nav-menu" data-mobile-nav-menu class="hidden border-t border-kjpa-border bg-white md:hidden">
-        <nav aria-label="Mobile navigation" class="mx-auto flex max-w-6xl flex-col px-6 py-4 space-y-3 text-sm font-medium text-kjpa-ink">
+        <nav aria-label="Mobile navigation" class="container flex flex-col py-4 space-y-3 text-sm font-medium text-kjpa-ink">
             @foreach ($nav as $item)
                 <a
                     href="{{ $item['href'] }}"

@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($blog = $sections['blog_page'])
 <section class="bg-kjpa-cream pt-4 pb-20" data-blog-container>
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter blog posts">
             @foreach ($blog['filters'] as $index => $filter)
                 <button

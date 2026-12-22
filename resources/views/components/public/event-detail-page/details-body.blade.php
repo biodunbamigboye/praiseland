@@ -5,7 +5,7 @@
     $firstTime = $sections['events_page']['first_time_card'];
 @endphp
 <section class="bg-kjpa-cream py-14 md:py-16">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <div class="grid items-start gap-8 md:grid-cols-12">
             <div class="md:col-span-7">
                 <h2 class="font-serif text-3xl font-bold tracking-tight text-kjpa-ink sm:text-[36px]">

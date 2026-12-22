@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($section = $sections['first_sunday'])
 <section class="bg-kjpa-cream py-20 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-12">
+    <div class="container grid items-center gap-12 md:grid-cols-12">
         <div class="md:col-span-5">
             <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-kjpa-burgundy">
                 {{ $section['eyebrow'] }}

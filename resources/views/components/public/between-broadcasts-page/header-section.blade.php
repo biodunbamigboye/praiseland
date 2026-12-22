@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($page = $sections['between_broadcasts_page'])
 <section class="bg-kjpa-cream pt-14 pb-8 md:pt-16">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
             {{ $page['eyebrow'] }}
         </p>

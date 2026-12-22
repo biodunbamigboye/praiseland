@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($about = $sections['about_page'])
 <section class="bg-kjpa-cream pt-14 pb-12 md:pt-16 md:pb-14">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-12">
+    <div class="container grid items-center gap-10 md:grid-cols-12">
         <div class="md:col-span-5">
             <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
                 {{ $about['eyebrow'] }}

@@ -11,7 +11,7 @@
         <div class="absolute inset-0 bg-gradient-to-t from-[#161012]/80 via-transparent to-[#161012]/30"></div>
     </div>
 
-    <div class="relative mx-auto flex min-h-[540px] max-w-6xl flex-col justify-between px-6 py-16 md:min-h-[600px] md:py-20">
+    <div class="container relative flex min-h-[540px] flex-col justify-between py-16 md:min-h-[600px] md:py-20">
         <div class="pt-4">
             <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#FBF8F3]">
                 {{ $hero['eyebrow'] }}

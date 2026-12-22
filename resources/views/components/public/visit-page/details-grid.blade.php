@@ -4,7 +4,7 @@
     $church = $sections['church'];
 @endphp
 <section class="bg-kjpa-cream py-4">
-    <div class="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-12">
+    <div class="container grid gap-6 md:grid-cols-12">
         <div class="flex flex-col justify-between rounded-lg bg-kjpa-burgundy-deep p-7 text-white md:col-span-4">
             <div>
                 <p class="text-xs font-medium text-white/75">

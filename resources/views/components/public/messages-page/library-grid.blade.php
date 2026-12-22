@@ -6,7 +6,7 @@
     $secondary = collect($messagesPage['secondary_slugs'])->map(fn ($slug) => $catalog[$slug])->all();
 @endphp
 <section class="bg-kjpa-cream pt-4 pb-20">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
             {{ $messagesPage['list_eyebrow'] }}
         </p>

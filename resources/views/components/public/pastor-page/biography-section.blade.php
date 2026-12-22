@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($pastor = $sections['pastor_page'])
 <section class="bg-white py-14 md:py-16">
-    <div class="mx-auto max-w-6xl px-6">
+    <div class="container">
         <h2 class="font-serif text-2xl font-bold tracking-tight text-kjpa-ink sm:text-[28px]">
             {{ $pastor['biography_heading'] }}
         </h2>

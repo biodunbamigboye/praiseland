@@ -4,7 +4,7 @@
     $church = $sections['church'];
 @endphp
 <section class="bg-kjpa-cream pt-4 pb-20">
-    <div class="mx-auto grid max-w-6xl items-start gap-6 px-6 md:grid-cols-3">
+    <div class="container grid items-start gap-6 md:grid-cols-3">
         <div class="rounded-lg bg-kjpa-burgundy-deep p-7 text-white shadow-sm">
             <h2 class="font-serif text-2xl font-bold tracking-tight text-white">
                 {{ $page['next_sunday']['heading'] }}

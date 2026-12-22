@@ -1,7 +1,7 @@
 @props(['sections'])
 @php($article = $sections['current_article'])
 <section class="bg-kjpa-cream pt-14 md:pt-16">
-    <div class="mx-auto max-w-6xl px-6 pb-10">
+    <div class="container pb-10">
         <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
             {{ $article['eyebrow'] }}
         </p>
