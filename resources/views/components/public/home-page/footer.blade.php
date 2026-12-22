@@ -4,19 +4,21 @@
     $footer = $sections['footer'];
 @endphp
 <footer class="bg-kjpa-burgundy-deep text-white">
-    <div class="border-b border-white/15">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-12">
-            <h2 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-[36px]">
-                {{ $footer['cta_heading'] }}
-            </h2>
-            <a
-                href="{{ $footer['cta_button']['href'] }}"
-                class="inline-flex items-center justify-center rounded-[4px] bg-white px-5 py-2.5 text-xs font-semibold text-kjpa-ink transition-colors hover:bg-kjpa-cream"
-            >
-                {{ $footer['cta_button']['label'] }}
-            </a>
+    @if (request()->routeIs('public.home'))
+        <div class="border-b border-white/15">
+            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-12">
+                <h2 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-[36px]">
+                    {{ $footer['cta_heading'] }}
+                </h2>
+                <a
+                    href="{{ $footer['cta_button']['href'] }}"
+                    class="inline-flex items-center justify-center rounded-[4px] bg-white px-5 py-2.5 text-xs font-semibold text-kjpa-ink transition-colors hover:bg-kjpa-cream"
+                >
+                    {{ $footer['cta_button']['label'] }}
+                </a>
+            </div>
         </div>
-    </div>
+    @endif
 
     <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-4">
@@ -29,6 +31,7 @@
             <p class="mt-2 text-xs text-white/70">
                 {{ $church['city_country'] }}
             </p>
+            <div class="mt-4 h-px w-10 bg-amber-300/60"></div>
         </div>
 
         <div class="lg:col-span-2">

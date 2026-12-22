@@ -9,6 +9,10 @@ foreach (PublicPages::PAGES as $path => [$name]) {
     Route::get($path, [PageController::class, 'show'])->name('public.'.$name);
 }
 
+Route::get('/events/{slug}', [PageController::class, 'event'])->name('public.event');
+Route::get('/events/{slug}/calendar.ics', [PageController::class, 'eventCalendar'])->name('public.event.calendar');
+Route::get('/messages/{slug}', [PageController::class, 'message'])->name('public.message');
+Route::get('/blog/{slug}', [PageController::class, 'article'])->name('public.article');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('public.sitemap');
 
 // Authenticated web app & admin dashboard (Vue 3 SPA)

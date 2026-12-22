@@ -27,7 +27,7 @@ const publicBundleBoundary: Plugin = {
       if (chunk?.type !== 'chunk') continue
       for (const module of Object.keys(chunk.modules)) {
         const normalizedModule = module.replace(/\\/g, '/')
-        if (/node_modules\/(?:@vue\/|vue\/|vue-router\/|pinia\/)/.test(normalizedModule)) {
+        if (/node_modules\/(?:@vue\/|vue\/|vue-router\/|pinia\/|reka-ui\/|lucide-vue-next\/)/.test(normalizedModule)) {
           this.error(`Public website imports SPA dependency: ${module}`)
         }
       }

@@ -30,6 +30,12 @@ final class PublicPages
             'Watch Live | King Jesus Praiseland Assembly',
             'Join King Jesus Praiseland Assembly online for Sunday worship at 9:00 a.m. WAT.',
         ],
+        '/watch-live/between-broadcasts' => [
+            'between-broadcasts',
+            'between-broadcasts-view',
+            'Between Broadcasts | King Jesus Praiseland Assembly',
+            'There is no broadcast featured right now. Join us next Sunday or catch up with the latest message.',
+        ],
         '/messages' => [
             'messages',
             'messages-view',
