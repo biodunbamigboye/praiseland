@@ -84,7 +84,7 @@
     <div class="bg-kjpa-burgundy-bar">
         <div class="container flex flex-wrap items-center justify-between gap-4 py-4 text-[11px] text-white/60">
             <p>{{ $church['short_name'] }} &middot; {{ $church['full_name'] }}</p>
-            <p>{{ $church['prototype_note'] }}</p>
+            <p>&copy; {{ date('Y') }} {{ $church['full_name'] }}. All rights reserved.</p>
         </div>
     </div>
 </footer>

@@ -52,6 +52,31 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCategoryFilter('[data-events-container]', '[data-event-filter]', '[data-event-card]', 'eventFilter', 'eventCategory')
   bindCategoryFilter('[data-blog-container]', '[data-blog-filter]', '[data-blog-card]', 'blogFilter', 'blogCategory')
 
+  // Prevent double-submission on public forms
+  document.querySelectorAll<HTMLFormElement>('form[data-submit-lock]').forEach(form => {
+    const submitButton = form.querySelector<HTMLButtonElement>('[data-submit-button]')
+    if (!submitButton) return
+
+    const originalLabel = submitButton.textContent?.trim() || 'Submit'
+    const loadingLabel = submitButton.dataset.loadingLabel || 'Sending...'
+
+    form.addEventListener('submit', event => {
+      if (submitButton.disabled) {
+        event.preventDefault()
+        return
+      }
+      submitButton.disabled = true
+      submitButton.setAttribute('aria-busy', 'true')
+      submitButton.textContent = loadingLabel
+    })
+
+    window.addEventListener('pageshow', () => {
+      submitButton.disabled = false
+      submitButton.removeAttribute('aria-busy')
+      submitButton.textContent = originalLabel
+    })
+  })
+
   // Back to previous screen button
   document.querySelectorAll<HTMLButtonElement>('[data-back-button]').forEach(button => {
     button.addEventListener('click', () => {
