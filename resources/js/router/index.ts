@@ -41,35 +41,20 @@ const router = createRouter({
     {
       path: '/admin-dashboard/livestream',
       name: 'admin-livestream',
-      component: () => import('@/views/admin/AdminPlaceholderView.vue'),
-      meta: {
-        requiresAuth: true,
-        requiresAdmin: true,
-        sectionTitle: 'Livestream',
-        sectionDescription: 'Feature or clear the active Facebook broadcast.',
-      },
+      component: () => import('@/views/admin/AdminLivestreamView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
     },
     {
       path: '/admin-dashboard/sermons',
       name: 'admin-sermons',
-      component: () => import('@/views/admin/AdminPlaceholderView.vue'),
-      meta: {
-        requiresAuth: true,
-        requiresAdmin: true,
-        sectionTitle: 'Sermons',
-        sectionDescription: 'Publish YouTube video and audio recordings to the Message Library.',
-      },
+      component: () => import('@/views/admin/AdminSermonsView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
     },
     {
       path: '/admin-dashboard/blog',
       name: 'admin-blog',
-      component: () => import('@/views/admin/AdminPlaceholderView.vue'),
-      meta: {
-        requiresAuth: true,
-        requiresAdmin: true,
-        sectionTitle: 'Blog',
-        sectionDescription: 'Draft, preview, and publish church updates and reflections.',
-      },
+      component: () => import('@/views/admin/AdminBlogView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
     },
   ],
 })

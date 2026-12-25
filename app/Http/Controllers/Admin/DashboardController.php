@@ -3,9 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\BlogPost;
+use App\Models\LivestreamSetting;
 use App\Models\ProgrammeOccurrence;
+use App\Models\Sermon;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
@@ -20,9 +24,23 @@ class DashboardController extends Controller
 
         $needsReviewCount = ProgrammeOccurrence::where('status', 'needs_review')->count();
 
+        $livestream = Schema::hasTable('livestream_settings') ? LivestreamSetting::current() : null;
+        $sermonDrafts = Schema::hasTable('sermons') ? Sermon::where('status', 'draft')->count() : 0;
+        $publishedSermons = Schema::hasTable('sermons') ? Sermon::where('status', 'published')->count() : 0;
+        $blogDrafts = Schema::hasTable('blog_posts') ? BlogPost::where('status', 'draft')->count() : 0;
+        $totalDrafts = $sermonDrafts + $blogDrafts;
+
         $nextServiceDisplay = $nextSunday
             ? $nextSunday->occurrence_date->format('j M').' · '.$nextSunday->start_time
             : 'No upcoming service';
+
+        $livestreamDisplay = $livestream && $livestream->is_featured
+            ? 'Featured · '.$livestream->title
+            : 'No broadcast featured';
+
+        $draftsDisplay = $totalDrafts === 0
+            ? 'All caught up'
+            : $totalDrafts.' '.($totalDrafts === 1 ? 'draft' : 'drafts');
 
         return $this->response([
             'kpis' => [
@@ -33,11 +51,11 @@ class DashboardController extends Controller
                 ],
                 'livestream' => [
                     'label' => 'Livestream',
-                    'value' => 'No broadcast featured',
+                    'value' => $livestreamDisplay,
                 ],
                 'content_to_review' => [
                     'label' => 'Content to review',
-                    'value' => '2 example drafts',
+                    'value' => $draftsDisplay,
                 ],
             ],
             'workstreams' => [
@@ -53,7 +71,7 @@ class DashboardController extends Controller
                     'key' => 'livestream',
                     'title' => 'Feature a Facebook broadcast',
                     'description' => 'Paste the active video URL. Clear it when the broadcast ends.',
-                    'status' => 'Not featured',
+                    'status' => $livestream && $livestream->is_featured ? 'Featured' : 'Not featured',
                     'action_label' => 'Manage livestream',
                     'action_to' => '/admin-dashboard/livestream',
                 ],
@@ -61,7 +79,7 @@ class DashboardController extends Controller
                     'key' => 'sermons',
                     'title' => 'Share the latest message',
                     'description' => 'A YouTube video, uploaded audio, or both.',
-                    'status' => 'Recording ready',
+                    'status' => $sermonDrafts > 0 ? $sermonDrafts.' draft' : ($publishedSermons > 0 ? 'Recording ready' : 'No recordings'),
                     'action_label' => 'Add sermon',
                     'action_to' => '/admin-dashboard/sermons',
                 ],
@@ -69,7 +87,7 @@ class DashboardController extends Controller
                     'key' => 'blog',
                     'title' => 'Prepare a journal post',
                     'description' => 'Save a draft, preview it, then publish.',
-                    'status' => 'Draft',
+                    'status' => $blogDrafts > 0 ? $blogDrafts.' draft' : 'Published',
                     'action_label' => 'Edit blog',
                     'action_to' => '/admin-dashboard/blog',
                 ],
