@@ -7,7 +7,7 @@
                 <img
                     src="{{ $pastor['image'] }}"
                     alt="{{ $pastor['image_alt'] }}"
-                    class="aspect-[3/4] w-full object-cover grayscale contrast-110"
+                    class="block h-auto w-full grayscale contrast-110"
                 >
             </div>
         </div>

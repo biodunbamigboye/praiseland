@@ -62,7 +62,7 @@ async function confirmLogout() {
     <!-- Sidebar -->
     <aside
       :class="[
-        'fixed inset-y-0 left-0 z-40 flex w-60 flex-col overflow-y-auto bg-[#1C1618] px-4 py-7 text-white transition-transform lg:translate-x-0',
+        'no-scrollbar fixed inset-y-0 left-0 z-40 flex w-60 flex-col overflow-y-auto bg-[#1C1618] px-4 py-6 text-white transition-transform lg:translate-x-0',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
       ]"
     >
@@ -75,13 +75,13 @@ async function confirmLogout() {
         </RouterLink>
       </div>
 
-      <nav class="mt-9 flex-1 space-y-1.5" aria-label="Admin Studio navigation">
+      <nav class="mt-6 flex-1 space-y-1" aria-label="Admin Studio navigation">
         <RouterLink
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
           :class="[
-            'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+            'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
             isActive(item)
               ? 'bg-primary text-white shadow-sm'
               : 'text-white/80 hover:bg-white/5 hover:text-white',
@@ -103,14 +103,14 @@ async function confirmLogout() {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+          class="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
         >
           <ArrowUpRight class="h-3.5 w-3.5 text-amber-400/75" />
           <span>View website</span>
         </a>
       </nav>
 
-      <div class="mt-8 border-t border-white/10 px-3 pt-5">
+      <div class="mt-5 border-t border-white/10 px-3 pt-4">
         <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-400/80">
           WORKSPACE
         </p>

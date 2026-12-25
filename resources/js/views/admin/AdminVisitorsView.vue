@@ -91,7 +91,7 @@ onMounted(loadVisitors)
           <Users class="mx-auto h-7 w-7 text-kjpa-muted" />
           <p class="mt-3 text-sm font-semibold text-kjpa-ink">No visit plans yet</p>
           <p class="mt-1 text-xs text-kjpa-muted">
-            Submissions from <code>/visit</code> will appear here automatically.
+            Submissions from the <a href="/visit" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline">Visit</a> page will appear here automatically.
           </p>
         </div>
 
