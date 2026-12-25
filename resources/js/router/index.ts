@@ -15,6 +15,16 @@ const router = createRouter({
       component: () => import('@/views/SignupView.vue'),
     },
     {
+      path: '/forgot-password',
+      name: 'forgot-password',
+      component: () => import('@/views/ForgotPasswordView.vue'),
+    },
+    {
+      path: '/reset-password',
+      name: 'reset-password',
+      component: () => import('@/views/ResetPasswordView.vue'),
+    },
+    {
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('@/views/DashboardView.vue'),
@@ -54,6 +64,18 @@ const router = createRouter({
       path: '/admin-dashboard/blog',
       name: 'admin-blog',
       component: () => import('@/views/admin/AdminBlogView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/admin-dashboard/visitors',
+      name: 'admin-visitors',
+      component: () => import('@/views/admin/AdminVisitorsView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/admin-dashboard/settings',
+      name: 'admin-settings',
+      component: () => import('@/views/admin/AdminSettingsView.vue'),
       meta: { requiresAuth: true, requiresAdmin: true },
     },
   ],

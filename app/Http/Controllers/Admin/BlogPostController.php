@@ -32,6 +32,11 @@ class BlogPostController extends Controller
         $validated = $this->validatePayload($request);
         [$categoryKey, $categoryLabel] = $this->resolveCategory($validated['category']);
 
+        $coverImage = ($validated['image'] ?? null) ?: ($categoryKey === 'faith-reflections' ? '/images/public/prayer-hands.jpg' : '/images/public/open-bible.jpg');
+        if ($request->hasFile('cover_image')) {
+            $coverImage = '/storage/'.$request->file('cover_image')->store('covers/blog', 'public');
+        }
+
         $post = BlogPost::create([
             'slug' => $this->uniqueSlug($validated['title']),
             'title' => $validated['title'],
@@ -39,7 +44,7 @@ class BlogPostController extends Controller
             'category_label' => $categoryLabel,
             'excerpt' => ($validated['excerpt'] ?? null) ?: null,
             'body' => $validated['body'],
-            'image' => ($validated['image'] ?? null) ?: ($categoryKey === 'faith-reflections' ? '/images/public/prayer-hands.jpg' : '/images/public/open-bible.jpg'),
+            'image' => $coverImage,
             'read_time' => $this->estimateReadTime($validated['body']),
             'status' => $validated['status'],
             'published_at' => $validated['status'] === 'published' ? now() : null,
@@ -57,13 +62,18 @@ class BlogPostController extends Controller
         $validated = $this->validatePayload($request);
         [$categoryKey, $categoryLabel] = $this->resolveCategory($validated['category']);
 
+        $coverImage = ($validated['image'] ?? null) ?: $blogPost->image;
+        if ($request->hasFile('cover_image')) {
+            $coverImage = '/storage/'.$request->file('cover_image')->store('covers/blog', 'public');
+        }
+
         $blogPost->update([
             'title' => $validated['title'],
             'category' => $categoryKey,
             'category_label' => $categoryLabel,
             'excerpt' => ($validated['excerpt'] ?? null) ?: null,
             'body' => $validated['body'],
-            'image' => ($validated['image'] ?? null) ?: $blogPost->image,
+            'image' => $coverImage,
             'read_time' => $this->estimateReadTime($validated['body']),
             'status' => $validated['status'],
             'published_at' => $validated['status'] === 'published' ? ($blogPost->published_at ?? now()) : null,
@@ -90,6 +100,7 @@ class BlogPostController extends Controller
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
             'image' => ['nullable', 'string', 'max:500'],
+            'cover_image' => ['nullable', 'image', 'max:5120'],
             'status' => ['required', 'in:draft,published'],
         ]);
     }

@@ -166,53 +166,96 @@ onMounted(loadSchedule)
           <div v-for="n in 3" :key="n" class="h-16 animate-pulse rounded bg-kjpa-cream" />
         </div>
 
-        <div v-else class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[640px] text-left">
-            <thead>
-              <tr class="border-b border-kjpa-border text-[10px] font-semibold uppercase tracking-[0.14em] text-kjpa-muted">
-                <th class="pb-3 font-semibold">Programme</th>
-                <th class="pb-3 font-semibold">Next Occurrence · WAT</th>
-                <th class="pb-3 text-right font-semibold">Action</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-kjpa-border/80">
-              <tr v-for="item in occurrences" :key="item.id" class="align-middle">
-                <td class="py-5 pr-4">
-                  <p class="text-sm font-semibold text-kjpa-ink">{{ item.title }}</p>
-                  <p v-if="item.is_override" class="mt-1 text-[11px] font-medium text-primary">
-                    Single-date override · Series default {{ item.default_start_time }}
-                  </p>
-                </td>
-                <td class="py-5 pr-4 text-xs text-kjpa-muted">
+        <!-- Mobile stacked cards -->
+        <div v-else class="mt-6">
+          <div class="space-y-4 md:hidden">
+            <article
+              v-for="item in occurrences"
+              :key="item.id"
+              class="rounded-md border border-kjpa-border bg-kjpa-cream/40 p-4 space-y-3"
+            >
+              <div>
+                <p class="text-sm font-semibold text-kjpa-ink">{{ item.title }}</p>
+                <p class="mt-1 text-xs text-kjpa-muted">
                   {{ item.date_short }} &middot; {{ item.start_time }} &middot; {{ item.series_label }}
-                </td>
-                <td class="py-5 text-right">
-                  <div class="inline-flex items-center justify-end gap-2">
-                    <RouterLink
-                      :to="`/admin-dashboard/schedule/${item.id}/edit`"
-                      :class="[
-                        'inline-flex min-w-[186px] items-center justify-center rounded-md px-4 py-2.5 text-xs font-semibold transition-colors',
-                        item.category === 'weekly'
-                          ? 'bg-primary text-white hover:bg-kjpa-burgundy-hover'
-                          : 'border border-kjpa-border bg-white text-kjpa-ink hover:border-kjpa-ink/30 hover:bg-kjpa-cream',
-                      ]"
-                    >
-                      {{ actionLabel(item) }}
-                    </RouterLink>
-                    <button
-                      type="button"
-                      class="inline-flex items-center justify-center rounded-md border border-kjpa-border bg-white p-2.5 text-kjpa-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
-                      :title="`Remove ${item.title}`"
-                      :aria-label="`Remove ${item.title}`"
-                      @click="occurrenceToDelete = item"
-                    >
-                      <Trash2 class="h-4 w-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </p>
+                <p v-if="item.is_override" class="mt-1 text-[11px] font-medium text-primary">
+                  Single-date override &middot; Series default {{ item.default_start_time }}
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <RouterLink
+                  :to="`/admin-dashboard/schedule/${item.id}/edit`"
+                  :class="[
+                    'flex-1 inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold transition-colors',
+                    item.category === 'weekly'
+                      ? 'bg-primary text-white hover:bg-kjpa-burgundy-hover'
+                      : 'border border-kjpa-border bg-white text-kjpa-ink',
+                  ]"
+                >
+                  {{ actionLabel(item) }}
+                </RouterLink>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center rounded-md border border-kjpa-border bg-white p-2 text-kjpa-muted hover:text-red-700"
+                  :aria-label="`Remove ${item.title}`"
+                  @click="occurrenceToDelete = item"
+                >
+                  <Trash2 class="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Desktop table -->
+          <div class="hidden md:block">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="border-b border-kjpa-border text-[10px] font-semibold uppercase tracking-[0.14em] text-kjpa-muted">
+                  <th class="pb-3 font-semibold">Programme</th>
+                  <th class="pb-3 font-semibold">Next Occurrence · WAT</th>
+                  <th class="pb-3 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-kjpa-border/80">
+                <tr v-for="item in occurrences" :key="item.id" class="align-middle">
+                  <td class="py-5 pr-4">
+                    <p class="text-sm font-semibold text-kjpa-ink">{{ item.title }}</p>
+                    <p v-if="item.is_override" class="mt-1 text-[11px] font-medium text-primary">
+                      Single-date override · Series default {{ item.default_start_time }}
+                    </p>
+                  </td>
+                  <td class="py-5 pr-4 text-xs text-kjpa-muted">
+                    {{ item.date_short }} &middot; {{ item.start_time }} &middot; {{ item.series_label }}
+                  </td>
+                  <td class="py-5 text-right">
+                    <div class="inline-flex items-center justify-end gap-2">
+                      <RouterLink
+                        :to="`/admin-dashboard/schedule/${item.id}/edit`"
+                        :class="[
+                          'inline-flex min-w-[186px] items-center justify-center rounded-md px-4 py-2.5 text-xs font-semibold transition-colors',
+                          item.category === 'weekly'
+                            ? 'bg-primary text-white hover:bg-kjpa-burgundy-hover'
+                            : 'border border-kjpa-border bg-white text-kjpa-ink hover:border-kjpa-ink/30 hover:bg-kjpa-cream',
+                        ]"
+                      >
+                        {{ actionLabel(item) }}
+                      </RouterLink>
+                      <button
+                        type="button"
+                        class="inline-flex items-center justify-center rounded-md border border-kjpa-border bg-white p-2.5 text-kjpa-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                        :title="`Remove ${item.title}`"
+                        :aria-label="`Remove ${item.title}`"
+                        @click="occurrenceToDelete = item"
+                      >
+                        <Trash2 class="h-4 w-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

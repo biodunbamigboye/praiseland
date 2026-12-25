@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Models\ChurchSetting;
 use App\Models\LivestreamSetting;
 use App\Models\ProgrammeOccurrence;
 use App\Models\Sermon;
 use App\Models\User;
+use App\Models\VisitPlan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Schema;
 
@@ -41,6 +43,23 @@ class DashboardController extends Controller
         $draftsDisplay = $totalDrafts === 0
             ? 'All caught up'
             : $totalDrafts.' '.($totalDrafts === 1 ? 'draft' : 'drafts');
+
+        $churchSetting = Schema::hasTable('church_settings') ? ChurchSetting::first() : null;
+        $upcomingVisitors = Schema::hasTable('visit_plans') ? VisitPlan::where('status', 'upcoming')->count() : 0;
+
+        $pendingDetails = [];
+        if (! $churchSetting?->venue_address) {
+            $pendingDetails[] = 'Venue address';
+        }
+        if (! $churchSetting?->facebook_page_url) {
+            $pendingDetails[] = 'Facebook Page URL';
+        }
+        if (! $churchSetting?->story_body || ! $churchSetting?->beliefs_body) {
+            $pendingDetails[] = 'Approved church story and beliefs';
+        }
+        if (! $churchSetting?->pastor_bio) {
+            $pendingDetails[] = 'Lead pastor biography';
+        }
 
         return $this->response([
             'kpis' => [
@@ -91,14 +110,16 @@ class DashboardController extends Controller
                     'action_label' => 'Edit blog',
                     'action_to' => '/admin-dashboard/blog',
                 ],
+                [
+                    'key' => 'visitors',
+                    'title' => 'Welcome first-time visitors',
+                    'description' => 'Review upcoming visit plans submitted on the public website.',
+                    'status' => $upcomingVisitors > 0 ? $upcomingVisitors.' upcoming' : 'No pending visits',
+                    'action_label' => 'View visitors',
+                    'action_to' => '/admin-dashboard/visitors',
+                ],
             ],
-            'official_details_needed' => [
-                'Logo artwork',
-                'Venue address',
-                'Facebook Page URL',
-                'Approved church story and beliefs',
-                'Leadership names and images',
-            ],
+            'official_details_needed' => $pendingDetails,
             'stats' => [
                 'total_users' => User::count(),
                 'admin_users' => User::where('is_admin', true)->count(),

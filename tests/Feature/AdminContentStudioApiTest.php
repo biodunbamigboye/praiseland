@@ -116,4 +116,44 @@ class AdminContentStudioApiTest extends TestCase
             ->assertSee('Published Christmas Note', false)
             ->assertSee('Join us this Sunday.', false);
     }
+
+    public function test_public_visit_rsvp_appears_in_admin_visitors_and_settings_sync_to_public_site(): void
+    {
+        $this->withoutVite();
+
+        $this->post('/visit', [
+            'name' => 'Grace Adeyemi',
+            'phone' => '+2348012345678',
+            'planned_date' => '2026-12-27',
+            'guests_count' => 2,
+            'bringing_children' => '1',
+        ])->assertRedirect('/visit#plan-form');
+
+        $this->actingAsAdmin();
+
+        $visitors = $this->getJson('/api/admin/visitors')
+            ->assertOk()
+            ->json('data.visitors');
+
+        $this->assertNotEmpty($visitors);
+        $this->assertSame('Grace Adeyemi', $visitors[0]['name']);
+
+        $this->patchJson('/api/admin/visitors/'.$visitors[0]['id'], ['status' => 'contacted'])
+            ->assertOk()
+            ->assertJsonPath('data.visitor.status', 'contacted');
+
+        $this->postJson('/api/admin/settings', [
+            'venue_address' => 'Olaa Father Street, Jooro, Ilorin',
+            'story_body' => 'Official KJPA founding story.',
+            'pastor_name' => 'Prophet Julius Aransola',
+            'pastor_bio' => 'Approved biography of Prophet Julius Aransola.',
+        ])->assertOk();
+
+        $this->get('/about')->assertOk()->assertSee('Official KJPA founding story.', false);
+        $this->get('/pastor')->assertOk()->assertSee('Approved biography of Prophet Julius Aransola.', false);
+
+        $this->postJson('/api/forgot-password', ['email' => 'admin@kjpa.org'])
+            ->assertOk()
+            ->assertJsonStructure(['data' => ['reset_url']]);
+    }
 }

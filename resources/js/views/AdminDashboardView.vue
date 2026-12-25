@@ -85,11 +85,46 @@ onMounted(async () => {
         </div>
 
         <!-- Publishing Desk -->
-        <section class="mt-6 rounded-lg border border-kjpa-border bg-white p-6 md:p-7">
+        <section class="mt-6 rounded-lg border border-kjpa-border bg-white p-5 md:p-7">
           <h2 class="text-xl font-bold tracking-tight text-kjpa-ink">Publishing desk</h2>
 
-          <div class="mt-5 overflow-x-auto">
-            <table class="w-full min-w-[600px] text-left">
+          <!-- Mobile stacked cards -->
+          <div class="mt-5 space-y-3 md:hidden">
+            <div
+              v-for="stream in overview.workstreams"
+              :key="stream.key"
+              class="rounded-md border border-kjpa-border bg-kjpa-cream/40 p-4 space-y-3"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-semibold text-kjpa-ink">{{ stream.title }}</p>
+                  <p class="mt-1 text-xs text-kjpa-muted">{{ stream.description }}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span
+                  :class="[
+                    'inline-flex items-center rounded px-3 py-1 text-xs font-semibold',
+                    stream.status === 'Up to date' || stream.status === 'Published'
+                      ? 'bg-emerald-50 text-emerald-800'
+                      : 'bg-[#EFE7E4] text-kjpa-burgundy-deep',
+                  ]"
+                >
+                  {{ stream.status }}
+                </span>
+                <RouterLink
+                  :to="stream.action_to"
+                  class="inline-flex items-center justify-center rounded-md border border-kjpa-border bg-white px-4 py-2 text-xs font-semibold text-kjpa-burgundy-deep"
+                >
+                  {{ stream.action_label }}
+                </RouterLink>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop table -->
+          <div class="mt-5 hidden md:block">
+            <table class="w-full text-left">
               <thead>
                 <tr class="border-b border-kjpa-border text-[10px] font-semibold uppercase tracking-[0.14em] text-kjpa-muted">
                   <th class="pb-3 font-semibold">Workstream</th>
@@ -107,7 +142,7 @@ onMounted(async () => {
                     <span
                       :class="[
                         'inline-flex min-w-[116px] items-center rounded px-3 py-1.5 text-xs font-semibold',
-                        stream.status === 'Up to date'
+                        stream.status === 'Up to date' || stream.status === 'Published'
                           ? 'bg-emerald-50 text-emerald-800'
                           : 'bg-[#EFE7E4] text-kjpa-burgundy-deep',
                       ]"
@@ -130,11 +165,19 @@ onMounted(async () => {
         </section>
 
         <!-- Official details still needed -->
-        <section class="mt-6 rounded-lg border border-kjpa-border bg-white p-6">
-          <h2 class="text-base font-bold text-kjpa-ink">Official details still needed</h2>
-          <p class="mt-2 text-xs leading-relaxed text-kjpa-muted">
-            {{ overview.official_details_needed.join(' · ') }}
-          </p>
+        <section v-if="overview.official_details_needed.length > 0" class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-kjpa-border bg-white p-6">
+          <div>
+            <h2 class="text-base font-bold text-kjpa-ink">Official details still needed</h2>
+            <p class="mt-2 text-xs leading-relaxed text-kjpa-muted">
+              {{ overview.official_details_needed.join(' · ') }}
+            </p>
+          </div>
+          <RouterLink
+            to="/admin-dashboard/settings"
+            class="inline-flex items-center justify-center rounded-md border border-kjpa-border bg-white px-4 py-2 text-xs font-semibold text-kjpa-ink transition-colors hover:border-kjpa-ink/30 hover:bg-kjpa-cream"
+          >
+            Update in Settings
+          </RouterLink>
         </section>
 
         <p class="mt-6 text-[11px] text-kjpa-muted">

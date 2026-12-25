@@ -51,6 +51,11 @@ class SermonController extends Controller
 
         $slug = $this->uniqueSlug($validated['title']);
 
+        $coverImage = ($validated['image'] ?? null) ?: $this->defaultImage($youtubeUrl, $audioFilename);
+        if ($request->hasFile('cover_image')) {
+            $coverImage = '/storage/'.$request->file('cover_image')->store('covers/sermons', 'public');
+        }
+
         $sermon = Sermon::create([
             'slug' => $slug,
             'title' => $validated['title'],
@@ -61,7 +66,7 @@ class SermonController extends Controller
             'audio_path' => $audioPath,
             'audio_filename' => $audioFilename ?: null,
             'duration_label' => ($validated['duration_label'] ?? null) ?: null,
-            'image' => ($validated['image'] ?? null) ?: $this->defaultImage($youtubeUrl, $audioFilename),
+            'image' => $coverImage,
             'status' => $validated['status'],
             'published_at' => $validated['status'] === 'published' ? now() : null,
         ]);
@@ -101,6 +106,11 @@ class SermonController extends Controller
             ]);
         }
 
+        $coverImage = ($validated['image'] ?? null) ?: $sermon->image;
+        if ($request->hasFile('cover_image')) {
+            $coverImage = '/storage/'.$request->file('cover_image')->store('covers/sermons', 'public');
+        }
+
         $sermon->update([
             'title' => $validated['title'],
             'preached_at' => $validated['preached_at'],
@@ -110,7 +120,7 @@ class SermonController extends Controller
             'audio_path' => $audioPath,
             'audio_filename' => $audioFilename,
             'duration_label' => ($validated['duration_label'] ?? null) ?: $sermon->duration_label,
-            'image' => ($validated['image'] ?? null) ?: $sermon->image,
+            'image' => $coverImage,
             'status' => $validated['status'],
             'published_at' => $validated['status'] === 'published' ? ($sermon->published_at ?? now()) : null,
         ]);
@@ -140,6 +150,7 @@ class SermonController extends Controller
             'audio_file' => ['nullable', 'file', 'mimes:mp3,m4a,wav,ogg', 'max:51200'],
             'duration_label' => ['nullable', 'string', 'max:30'],
             'image' => ['nullable', 'string', 'max:500'],
+            'cover_image' => ['nullable', 'image', 'max:5120'],
             'status' => ['required', 'in:draft,published'],
         ]);
     }

@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\BlogPost;
+use App\Models\ChurchSetting;
 use App\Models\LivestreamSetting;
 use App\Models\ProgrammeOccurrence;
 use App\Models\Sermon;
@@ -14,6 +15,7 @@ final class PublicView
     public static function sections(): array
     {
         $sections = require resource_path('data/public/sections.php');
+        $sections = self::overlayChurchSettings($sections);
         $sections = self::overlayLiveSchedule($sections);
         $sections = self::overlayLiveLivestream($sections);
         $sections = self::overlayLiveSermons($sections);
@@ -174,6 +176,7 @@ final class PublicView
                     'video_label' => 'YOUTUBE / VIDEO',
                     'video_note' => $hasVideo ? 'Watch the recorded message on YouTube.' : 'Video is not available for this message.',
                     'video_url' => $sermon->youtube_url ?: 'https://www.youtube.com/',
+                    'youtube_embed_id' => self::extractYoutubeId($sermon->youtube_url),
                     'audio_heading' => $hasVideo ? 'Prefer to listen?' : 'Listen to this message',
                     'audio_meta' => $sermon->audio_filename ? 'Uploaded audio · '.$sermon->audio_filename : 'Uploaded audio',
                     'audio_duration' => '00:00 / '.($sermon->duration_label ?: '30:00'),
@@ -299,5 +302,87 @@ final class PublicView
         }
 
         return [$lead, $parsedSections];
+    }
+
+    private static function overlayChurchSettings(array $sections): array
+    {
+        try {
+            if (! Schema::hasTable('church_settings')) {
+                return $sections;
+            }
+
+            $setting = ChurchSetting::first();
+            if (! $setting) {
+                return $sections;
+            }
+
+            if ($setting->venue_address) {
+                $sections['church']['address'] = $setting->venue_address;
+                $sections['visit_page']['find_your_way']['address'] = $setting->venue_address;
+                $sections['visit_page']['find_your_way']['caption'] = 'Get directions to '.$setting->venue_address.'.';
+            }
+
+            if ($setting->directions_url) {
+                $sections['church']['directions_url'] = $setting->directions_url;
+            }
+
+            if ($setting->facebook_page_url) {
+                $sections['church']['facebook_url'] = $setting->facebook_page_url;
+            }
+
+            if ($setting->story_body) {
+                $sections['about_page']['cards'][0]['body'] = $setting->story_body;
+                $sections['about_page']['cards'][0]['footer_label'] = '01 / OUR STORY';
+            }
+
+            if ($setting->mission_body) {
+                $sections['about_page']['cards'][1]['body'] = $setting->mission_body;
+                $sections['about_page']['cards'][1]['footer_label'] = '02 / OUR MISSION';
+            }
+
+            if ($setting->beliefs_body) {
+                $sections['about_page']['cards'][2]['body'] = $setting->beliefs_body;
+                $sections['about_page']['cards'][2]['footer_label'] = '03 / OUR BELIEFS';
+            }
+
+            if ($setting->pastor_name) {
+                $sections['lead_pastor']['name'] = $setting->pastor_name;
+                $parts = preg_split('/\s+/', trim($setting->pastor_name)) ?: [];
+                $half = (int) ceil(count($parts) / 2);
+                $sections['pastor_page']['name_line_1'] = implode(' ', array_slice($parts, 0, $half));
+                $sections['pastor_page']['name_line_2'] = implode(' ', array_slice($parts, $half));
+            }
+
+            if ($setting->pastor_role) {
+                $sections['pastor_page']['role'] = $setting->pastor_role;
+            }
+
+            if ($setting->pastor_bio) {
+                $sections['pastor_page']['biography_eyebrow'] = 'LEAD PASTOR BIOGRAPHY';
+                $sections['pastor_page']['biography_placeholder'] = $setting->pastor_bio;
+            }
+
+            if ($setting->pastor_image) {
+                $sections['lead_pastor']['image'] = $setting->pastor_image;
+                $sections['pastor_page']['image'] = $setting->pastor_image;
+            }
+        } catch (Throwable) {
+            return $sections;
+        }
+
+        return $sections;
+    }
+
+    private static function extractYoutubeId(?string $url): ?string
+    {
+        if (! $url) {
+            return null;
+        }
+
+        if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/', $url, $matches)) {
+            return $matches[1];
+        }
+
+        return null;
     }
 }

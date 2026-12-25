@@ -18,6 +18,8 @@ const navItems = [
   { num: '03', label: 'Livestream', to: '/admin-dashboard/livestream', matchPrefix: true },
   { num: '04', label: 'Sermons', to: '/admin-dashboard/sermons', matchPrefix: true },
   { num: '05', label: 'Blog', to: '/admin-dashboard/blog', matchPrefix: true },
+  { num: '06', label: 'Visitors', to: '/admin-dashboard/visitors', matchPrefix: true },
+  { num: '07', label: 'Settings', to: '/admin-dashboard/settings', matchPrefix: true },
 ]
 
 function isActive(item: (typeof navItems)[number]) {

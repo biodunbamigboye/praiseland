@@ -63,24 +63,70 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
-  // Sermon audio player preview toggle
+  // Sermon audio player (real HTML5 audio when audio_src is present, else preview)
   const audioPreview = document.querySelector<HTMLElement>('[data-audio-preview]')
   if (audioPreview) {
     const playButton = audioPreview.querySelector<HTMLButtonElement>('[data-audio-toggle]')
+    const timeLabel = audioPreview.querySelector<HTMLElement>('[data-audio-time]')
+    const audioEl = audioPreview.querySelector<HTMLAudioElement>('[data-audio-element]')
     const bars = Array.from(audioPreview.querySelectorAll<HTMLElement>('[data-wave-bar]'))
 
-    if (playButton && bars.length > 0) {
+    const formatSeconds = (sec: number) => {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00'
+      const m = Math.floor(sec / 60)
+      const s = Math.floor(sec % 60)
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+    }
+
+    const renderBars = (activeCount: number) => {
+      bars.forEach((bar, index) => {
+        const active = index < activeCount
+        bar.classList.toggle('bg-primary', active)
+        bar.classList.toggle('bg-[#EBE4DF]', !active)
+      })
+    }
+
+    if (playButton && bars.length > 0 && audioEl) {
+      audioEl.addEventListener('loadedmetadata', () => {
+        if (timeLabel) {
+          timeLabel.textContent = `00:00 / ${formatSeconds(audioEl.duration)}`
+        }
+      })
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (timeLabel && audioEl.duration) {
+          timeLabel.textContent = `${formatSeconds(audioEl.currentTime)} / ${formatSeconds(audioEl.duration)}`
+          const activeCount = Math.round((audioEl.currentTime / audioEl.duration) * bars.length)
+          renderBars(activeCount)
+        }
+      })
+
+      audioEl.addEventListener('ended', () => {
+        playButton.textContent = 'Play audio'
+      })
+
+      bars.forEach((bar, index) => {
+        bar.classList.add('cursor-pointer')
+        bar.addEventListener('click', () => {
+          if (audioEl.duration) {
+            audioEl.currentTime = ((index + 1) / bars.length) * audioEl.duration
+          }
+        })
+      })
+
+      playButton.addEventListener('click', () => {
+        if (audioEl.paused) {
+          void audioEl.play()
+          playButton.textContent = 'Pause audio'
+        } else {
+          audioEl.pause()
+          playButton.textContent = 'Play audio'
+        }
+      })
+    } else if (playButton && bars.length > 0) {
       let playing = false
       let progress = 8
       let timer: number | undefined
-
-      const renderBars = () => {
-        bars.forEach((bar, index) => {
-          const active = index < progress
-          bar.classList.toggle('bg-primary', active)
-          bar.classList.toggle('bg-[#EBE4DF]', !active)
-        })
-      }
 
       playButton.addEventListener('click', () => {
         playing = !playing
@@ -89,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (playing) {
           timer = window.setInterval(() => {
             progress = progress >= bars.length ? 1 : progress + 1
-            renderBars()
+            renderBars(progress)
           }, 350)
         } else if (timer !== undefined) {
           window.clearInterval(timer)

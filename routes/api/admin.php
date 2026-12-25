@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LivestreamController;
 use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\SermonController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\VisitorController;
 use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
 
@@ -32,5 +34,13 @@ Route::middleware(['auth:sanctum', Admin::class])->group(function () {
     Route::post('/blog', [BlogPostController::class, 'store'])->name('admin.blog.store');
     Route::get('/blog/{blogPost}', [BlogPostController::class, 'show'])->name('admin.blog.show');
     Route::put('/blog/{blogPost}', [BlogPostController::class, 'update'])->name('admin.blog.update');
+    Route::post('/blog/{blogPost}', [BlogPostController::class, 'update'])->name('admin.blog.update_post');
     Route::delete('/blog/{blogPost}', [BlogPostController::class, 'destroy'])->name('admin.blog.destroy');
+
+    Route::get('/visitors', [VisitorController::class, 'index'])->name('admin.visitors.index');
+    Route::patch('/visitors/{visitPlan}', [VisitorController::class, 'update'])->name('admin.visitors.update');
+    Route::delete('/visitors/{visitPlan}', [VisitorController::class, 'destroy'])->name('admin.visitors.destroy');
+
+    Route::get('/settings', [SettingsController::class, 'show'])->name('admin.settings.show');
+    Route::post('/settings', [SettingsController::class, 'update'])->name('admin.settings.update');
 });

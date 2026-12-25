@@ -111,7 +111,12 @@ async function handleSubmit() {
             </div>
 
             <div>
-              <label for="password" class="block text-xs font-semibold text-kjpa-ink">Password</label>
+              <div class="flex items-center justify-between">
+                <label for="password" class="block text-xs font-semibold text-kjpa-ink">Password</label>
+                <RouterLink to="/forgot-password" class="text-[11px] font-semibold text-primary hover:underline">
+                  Forgot password?
+                </RouterLink>
+              </div>
               <div class="relative mt-2">
                 <input
                   id="password"
